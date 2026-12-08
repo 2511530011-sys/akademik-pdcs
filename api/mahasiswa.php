@@ -79,7 +79,7 @@ switch ($method) {
         sendResponse(
             false,
             "query gagal: " . mysqli_error($koneksi),
-            nul,
+            null,
             500
         );
     }
@@ -104,7 +104,8 @@ switch ($method) {
         $stmt = mysqli_prepare($koneksi, "SELECT id FROM mahasiswa WHERE id = ?");
         mysqli_stmt_bind_param($stmt, "i", $id);
         mysqli_stmt_execute($stmt);
-        if (mysqli_num_rows(mysqli_stmt_get_result($stmt)) == 0) {sendResponse(false, "mahasiswa tidak ditemukan", null, 400);
+        if (mysqli_num_rows(mysqli_stmt_get_result($stmt)) == 0) {
+            sendResponse(false, "mahasiswa tidak ditemukan", null, 404);
         }
 
         $stmt = mysqli_prepare($koneksi, "SELECT id FROM jurusan WHERE id = ?");
@@ -113,7 +114,7 @@ switch ($method) {
         $r_jurusan = mysqli_stmt_get_result($stmt);
 
         if (mysqli_num_rows($r_jurusan) == 0) {
-            sendResponse(false, "jurusan id tidak ditemukan", null, 400);
+            sendResponse(false, "jurusan id tidak ditemukan", null, 404);
         }
 
         $stmt = mysqli_prepare($koneksi, "SELECT id FROM mahasiswa WHERE nim = ? AND id != ?");
